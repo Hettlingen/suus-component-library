@@ -5,7 +5,7 @@
 .hero__container {
   display: grid;
   grid-template-areas: "hero";
-  height: clamp(28rem, 70vh, 52rem);
+  height: clamp(28rem, 80vh, 52rem);
   grid-column: 1 / -1;
   width: 100%;
 }
@@ -84,7 +84,7 @@
 @media (max-width: 600px) {
   .hero__container,
   .image-banner {
-    height: clamp(20rem, 55vh, 30rem);
+    height: 90dvh;
   }
 
   .hero__content {
