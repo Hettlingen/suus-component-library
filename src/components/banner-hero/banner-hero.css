@@ -3,6 +3,7 @@
 }
 
 .hero__container {
+  position: relative;
   display: grid;
   grid-template-areas: "hero";
   height: clamp(28rem, 80vh, 52rem);
@@ -51,8 +52,10 @@
 }
 
 .image-banner {
-  width: 100vw;
-  height: clamp(28rem, 70vh, 52rem);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 62% center;
   display: block;
@@ -82,14 +85,17 @@
 }
 
 @media (max-width: 600px) {
-  .hero__container,
-  .image-banner {
+  .hero__container {
     height: 90dvh;
   }
 
   .hero__content {
     padding-top: clamp(2.5rem, 8vh, 4.5rem);
     max-width: 50%;
+  }
+
+  .banner--description {
+    display: none;
   }
 
   .banner-hero-buttonbar {
