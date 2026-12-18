@@ -15,7 +15,8 @@ export type ButtonProps = {
     type?: "button" | "submit" | "reset";
     disabled?: boolean;
     loading?: boolean;
-    variant?: "primary" | "secondary";
+    buttonType?: "primary" | "secondary";
+    variant?: "default" | "glassy";
     colorToken?: ColorToken;
     icon?: ReactNode;
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type" | "onClick" | "disabled">;
@@ -29,7 +30,8 @@ export default function Button({
                                         type = "button",
                                         disabled = false,
                                         loading = false,
-                                        variant = "primary",
+                                        buttonType = "primary",
+                                        variant = "default",
                                         colorToken = "--color-juice-sugarcane",
                                         icon,
                                         ...rest
@@ -48,7 +50,8 @@ export default function Button({
             style={styleButtonColor}
             className={[
                 styles.suusButton,
-                styles[variant],
+                styles[buttonType],
+                variant === "glassy" ? styles.glassy : "",
                 loading ? styles.loading : "",
             ]
                 .filter(Boolean)
@@ -58,7 +61,11 @@ export default function Button({
         >
             {loading ? (
                 <span
-                    className={`${styles.loader} ${variant === "primary" ? "" : styles.loaderSecondary}`}
+                    className={[
+                        styles.loader,
+                        buttonType === "secondary" && variant === "default" ? styles.loaderSecondary : "",
+                        variant === "glassy" ? styles.loaderGlassy : "",
+                    ].filter(Boolean).join(" ")}
                     aria-hidden="true"
                 />
             ) : (

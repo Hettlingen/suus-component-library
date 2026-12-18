@@ -142,10 +142,10 @@ function FormOverview() {
             <div style={sectionStyle}>
                 <div style={sectionLabelStyle}>Button</div>
                 <div style={rowStyle}>
-                    <Button label="Primary" variant="primary" colorToken="--color-juice-sugarcane" />
-                    <Button label="Secondary" variant="secondary" />
-                    <Button label="Deaktiviert" variant="primary" disabled />
-                    <Button label="Loading" variant="primary" loading />
+                    <Button label="Primary" buttonType="primary" colorToken="--color-juice-sugarcane" />
+                    <Button label="Secondary" buttonType="secondary" />
+                    <Button label="Deaktiviert" buttonType="primary" disabled />
+                    <Button label="Loading" buttonType="primary" loading />
                 </div>
             </div>
 

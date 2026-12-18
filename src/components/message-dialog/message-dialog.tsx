@@ -75,7 +75,7 @@ export function MessageDialog({
                         <div className={styles.primary}>
                             <Button
                                 label={primaryButtonLabel}
-                                variant="secondary"
+                                buttonType="secondary"
                                 onClick={onPrimaryButtonClick}
                             />
                         </div>

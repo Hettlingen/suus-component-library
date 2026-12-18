@@ -117,7 +117,7 @@ export default function BannerHero({
                         {labelButtonPrimary &&
                             <Button
                                 label={labelButtonPrimary}
-                                variant="primary"
+                                buttonType="primary"
                                 colorToken={buttonColorToken}
                                 onClick={actionButtonPrimary}
                             />
@@ -125,7 +125,7 @@ export default function BannerHero({
                         {labelButtonSecondary &&
                             <Button
                                 label={labelButtonSecondary}
-                                variant="secondary"
+                                buttonType="secondary"
                                 onClick={actionButtonSecondary}
                             />
                         }

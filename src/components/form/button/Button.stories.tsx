@@ -16,9 +16,13 @@ Der Button verwendet ausschliesslich semantic Design Tokens.
     },
     tags: ["autodocs"],
     argTypes: {
+        buttonType: {
+            control: "select",
+            options: ["primary", "secondary"],
+        },
         variant: {
             control: "select",
-            options: ["primary", "secondary"]
+            options: ["default", "glassy"],
         },
         disabled: {
             control: "boolean"
@@ -47,7 +51,8 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {
     args: {
         label: "In den Warenkorb",
-        variant: "primary",
+        buttonType: "primary",
+        variant: "default",
         colorToken: "--color-juice-sugarcane"
     }
 };
@@ -55,7 +60,8 @@ export const Primary: Story = {
 export const Secondary: Story = {
     args: {
         label: "Mehr erfahren",
-        variant: "secondary"
+        buttonType: "secondary",
+        variant: "default",
     },
     decorators: [
         (Story) => (
@@ -69,15 +75,39 @@ export const Secondary: Story = {
 export const Disabled: Story = {
     args: {
         label: "Nicht verfügbar",
-        variant: "primary",
+        buttonType: "primary",
         disabled: true
     }
+};
+
+export const GlassyPrimary: Story = {
+    args: {
+        label: "Mehr erfahren",
+        buttonType: "primary",
+        variant: "glassy",
+    },
+    decorators: [
+        (Story) => (
+            <div style={{ backgroundColor: "var(--color-juice-sugarcane)", padding: "2rem" }}>
+                <Story />
+            </div>
+        )
+    ]
+};
+
+export const GlassySecondary: Story = {
+    ...GlassyPrimary,
+    args: {
+        ...GlassyPrimary.args,
+        buttonType: "secondary",
+    },
 };
 
 export const Icon: Story = {
     args: {
         label: "Nicht verfügbar",
-        variant: "primary",
+        buttonType: "primary",
+        variant: "default",
         disabled: false,
         colorToken: "--color-juice-tamarind",
         icon: (
