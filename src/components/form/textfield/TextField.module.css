@@ -7,7 +7,7 @@
     padding: 12px 14px;
     border: 1px solid var(--form-input-default-border-color-enabled);
     border-radius: var(--form-input-radius);
-    font-size: 1rem;
+    font-size: max(16px, 1rem);
     color: var(--color-text-dark);
     background-color: var(--color-form-background-enabled);
     outline: none;
@@ -24,7 +24,7 @@
     padding: 12px 14px;
     border: 1px solid var(--form-input-glassy-border-color-enabled);
     border-radius: var(--form-input-radius);
-    font-size: 1rem;
+    font-size: max(16px, 1rem);
     color: var(--color-text-light);
     background-color: var(--color-form-glassy-background-enabled);
     backdrop-filter: blur(14px);
