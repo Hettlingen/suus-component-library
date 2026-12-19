@@ -1,6 +1,7 @@
 import './banner-hero.css'
 import { useState } from "react";
 import Button, {ColorToken} from "../form/button";
+import Link from "../form/link/Link";
 const DEFAULT_FALLBACK_IMAGE_SRC =
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 800'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e8f3ec'/%3E%3Cstop offset='100%25' stop-color='%23d7e6dc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='800' fill='url(%23g)'/%3E%3C/svg%3E";
 
@@ -118,16 +119,19 @@ export default function BannerHero({
                             <Button
                                 label={labelButtonPrimary}
                                 buttonType="primary"
+                                variant="glassy"
                                 colorToken={buttonColorToken}
                                 onClick={actionButtonPrimary}
                             />
                         }
                         {labelButtonSecondary &&
-                            <Button
-                                label={labelButtonSecondary}
-                                buttonType="secondary"
+                            <Link
+                                variant="glassy"
+                                showArrow={false}
                                 onClick={actionButtonSecondary}
-                            />
+                            >
+                                {labelButtonSecondary}
+                            </Link>
                         }
                     </div>
                 </div>
