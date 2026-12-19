@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 import BannerHero from "./banner-hero";
 import bannerFallbackImage from "./assets/banner-fallback.webp";
 import bannerShopDesktop from "./assets/banner-shop-desktop.webp";
@@ -82,7 +83,30 @@ export const ImageWithoutButtons: Story = {
     },
 };
 
+const checkPrimaryAlignment: Story["play"] = async ({ canvas }) => {
+    const title = canvas.getByTestId("bannerHeroTitle").getBoundingClientRect();
+    const primary = canvas.getByRole("button", { name: /jetzt entdecken/i }).getBoundingClientRect();
+    await expect(primary.left).toBeCloseTo(title.left, 0);
+    await expect(primary.top).toBeGreaterThanOrEqual(title.bottom);
+
+    const link = canvas.queryByRole("link", { name: /mehr erfahren/i });
+    if (link && window.matchMedia("(max-width: 600px)").matches) {
+        const secondary = link.getBoundingClientRect();
+        await expect(secondary.top).toBeGreaterThanOrEqual(primary.bottom);
+        await expect(secondary.left + secondary.width / 2).toBeCloseTo(primary.left + primary.width / 2, 0);
+    }
+};
+
+export const WithPrimaryButton: Story = {
+    args: {
+        labelButtonPrimary: "Jetzt entdecken",
+        description: "",
+    },
+    play: checkPrimaryAlignment,
+};
+
 export const WithButtons: Story = {
+    play: checkPrimaryAlignment,
     args: {
         colorToken: "--color-juice-sugarcane",
         labelButtonPrimary: "Jetzt entdecken",
