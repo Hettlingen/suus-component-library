@@ -2,9 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 import BannerHero from "./banner-hero";
 import bannerFallbackImage from "./assets/banner-fallback.webp";
-import bannerShopDesktop from "./assets/banner-shop-desktop.webp";
-import bannerShopTablet from "./assets/banner-shop-tablet.webp";
-import bannerShopMobile from "./assets/banner-shop-mobile.webp";
+import bannerShopDesktop from "./assets/banner-landingpage-desktop.webp";
+import bannerShopTablet from "./assets/banner-landingpage-tablet.webp";
+import bannerShopMobile from "./assets/banner-landingpage-mobile.webp";
 
 const createBannerImage = (label: string, startColor: string, endColor: string) =>
     `data:image/svg+xml;utf8,${encodeURIComponent(
@@ -38,6 +38,7 @@ const meta = {
     tags: ["autodocs"],
     argTypes: {
         title: { control: "text" },
+        desktopImageLayout: { control: "radio", options: ["cover", "panorama"] },
         description: { control: "text" },
         imageBackgroundDesktop: { control: "text" },
         imageBackgroundTablet: { control: "text" },
@@ -143,6 +144,27 @@ export const ImageWithButtonsAndGradient: Story = {
         imageBackgroundTablet: bannerShopTablet,
         imageBackgroundMobile: bannerShopMobile,
         gradientOverlay: true
+    },
+};
+
+export const DesktopPanorama: Story = {
+    args: {
+        ...ImageWithButtonsAndGradient.args,
+        desktopImageLayout: "panorama",
+    },
+    play: async ({ canvas }) => {
+        if (!window.matchMedia("(width > 1024px)").matches) return;
+        const image = canvas.getByRole("img") as HTMLImageElement;
+        await image.decode();
+        const bounds = image.getBoundingClientRect();
+        const hero = canvas.getByTestId("bannerHeroTitle").closest(".hero__container")!.getBoundingClientRect();
+        const backdrop = image.closest("picture")!.getBoundingClientRect();
+        await expect(backdrop.height).toBeCloseTo(hero.height, 0);
+        await expect(backdrop.width).toBeCloseTo(hero.width, 0);
+        await expect(bounds.right).toBeCloseTo(hero.right, 0);
+        await expect(bounds.bottom).toBeCloseTo(hero.bottom, 0);
+        await expect(bounds.top).toBeGreaterThanOrEqual(hero.top);
+        await expect(bounds.width / bounds.height).toBeCloseTo(2, 2);
     },
 };
 

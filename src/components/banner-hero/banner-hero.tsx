@@ -1,5 +1,5 @@
 import './banner-hero.css'
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import Button, {ColorToken} from "../form/button";
 import Link from "../form/link/Link";
 const DEFAULT_FALLBACK_IMAGE_SRC =
@@ -11,6 +11,8 @@ export interface BannerHeroProps {
     imageBackgroundDesktop?: string; // banner-desktop.webp   ca. 2400 × 1200
     imageBackgroundTablet?: string;  // banner-tablet.webp    ca. 1600 × 1000
     imageBackgroundMobile?: string;  // banner-mobile.webp    ca. 900 × 1200
+    /** Extend the empty left side of a panorama while keeping the right-hand subject visible. */
+    desktopImageLayout?: "cover" | "panorama";
     fallbackImageSrc?: string;
     colorToken?: BannerColorToken;
     labelButtonPrimary?: string;
@@ -57,6 +59,7 @@ export default function BannerHero({
                                        imageBackgroundDesktop,
                                        imageBackgroundTablet,
                                        imageBackgroundMobile,
+                                       desktopImageLayout = "cover",
                                        fallbackImageSrc,
                                        labelButtonPrimary,
                                        actionButtonPrimary,
@@ -80,17 +83,27 @@ export default function BannerHero({
             .join(", ")
         : undefined;
 
+    const panorama = desktopImageLayout === "panorama" && shouldUseBackgroundImage;
+    const image = (
+        <img
+            src={shouldUseBackgroundImage ? imageSrcDesktop : imageSrcFallback}
+            srcSet={imageSrcSet}
+            sizes={imageSrcSet ? "100vw" : undefined}
+            className="image-banner"
+            alt="background"
+            onError={shouldUseBackgroundImage ? () => setFailedSourceKey(sourceKey) : undefined}
+        />
+    );
+
     return (
         <div className="content-child-max banner-hero">
-            <div className="hero__container">
-                <img
-                    src={shouldUseBackgroundImage ? imageSrcDesktop : imageSrcFallback}
-                    srcSet={imageSrcSet}
-                    sizes={imageSrcSet ? "100vw" : undefined}
-                    className="image-banner"
-                    alt="background"
-                    onError={shouldUseBackgroundImage ? () => setFailedSourceKey(sourceKey) : undefined}
-                />
+            <div className={panorama ? "hero__container hero__container--panorama" : "hero__container"}>
+                {panorama ? (
+                    <picture style={{ "--hero-panorama": `url(${JSON.stringify(imageSrcDesktop)})` } as CSSProperties}>
+                        <source media="(width > 1024px)" srcSet={imageSrcDesktop} />
+                        {image}
+                    </picture>
+                ) : image}
 
                 {gradientOverlay && <div className="hero__gradient-overlay" aria-hidden="true" />}
 

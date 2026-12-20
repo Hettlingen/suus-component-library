@@ -35,6 +35,14 @@
   }
 }
 
+/* Include landscape tablets beyond the desktop breakpoint. */
+@media (min-width: 768px) and (max-width: 1024px),
+       (min-width: 1025px) and (max-width: 1366px) and (pointer: coarse) {
+  .hero__content {
+    margin-top: 0;
+  }
+}
+
 .banner--title {
   display: inline-block;
   margin-bottom: clamp(0.5rem, 1.2vw, 1.5rem);
@@ -60,6 +68,34 @@
   object-fit: cover;
   object-position: 62% center;
   display: block;
+}
+
+@media (width > 1024px) {
+  /* Stretch only the empty left portion of the panorama behind the product image. */
+  .hero__container--panorama > picture {
+    background-image: var(--hero-panorama);
+    background-size: 230% 100%;
+    background-repeat: no-repeat;
+  }
+
+  .hero__container--panorama .image-banner {
+    --menu-clearance: calc(60px + 1rem + var(--space-fluid-small, 0.5rem));
+    inset: auto 0 0 auto;
+    object-fit: contain;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    /* Keep the lower 89% of the image within the space below the menu. */
+    max-height: min(100%, calc((100% - var(--menu-clearance)) / 0.89));
+    mask-image:
+      linear-gradient(90deg, transparent, black 10%),
+      linear-gradient(transparent, black var(--space-fluid-large, 2rem));
+    mask-composite: intersect;
+  }
+
+  .hero__container--panorama .hero__content {
+    max-width: min(52vw, 45rem);
+  }
 }
 
 .hero__gradient-overlay {
