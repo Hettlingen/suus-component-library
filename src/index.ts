@@ -81,3 +81,6 @@ export type { MessageDialogProps, MessageDialogType } from "./components/message
 
 export { Modal } from "./components/modal/modal";
 export type { ModalProps } from "./components/modal/modal";
+
+export { TabNavigation } from "./components/tab-navigation/tab-navigation";
+export type { NavigationTab, TabNavigationProps } from "./components/tab-navigation/tab-navigation";
