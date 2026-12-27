@@ -53,18 +53,26 @@
 .bounds { justify-content: space-between; }
 
 .filter .chip {
+    flex: none;
+    width: max-content;
     min-height: 44px;
     max-width: 100%;
     gap: var(--padding-8);
     padding: var(--padding-8) var(--padding-16);
     font: inherit;
     letter-spacing: inherit;
-    white-space: normal;
+    white-space: nowrap;
+    overflow-wrap: normal;
     color: inherit;
     border-color: var(--color-gray-default);
     border-radius: var(--radius-huge);
     background: var(--color-surface-light);
     cursor: pointer;
+}
+
+.chipLabel {
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .filter .chip:hover { border-color: var(--color-brand-midnight); }
@@ -206,7 +214,8 @@
 
 .chip[aria-pressed="true"]::before {
     content: "";
-    flex: 0 0 var(--padding-24);
+    flex: none;
+    width: var(--padding-24);
     height: var(--padding-24);
     background: url("./assets/check.svg") center no-repeat;
 }

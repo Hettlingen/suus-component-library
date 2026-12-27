@@ -54,6 +54,29 @@ export const WithoutTitle: Story = {
 };
 export const Chips: Story = { args: { FilterSettings: settings.slice(0, 1) } };
 
+export const MobileChips: Story = {
+    args: {
+        showTitle: false,
+        showBorder: false,
+        FilterSettings: [
+            { id: "read", label: "Read status", type: "chips", selectionMode: "single",
+                options: options("All", "Unread (2)", "Read"), value: ["Read"] },
+            { id: "orders", label: "Bestellstatus", type: "chips", selectionMode: "single",
+                options: options("Offene Bestellungen", "Abgeschlossene Bestellungen", "Alle"),
+                value: ["Abgeschlossene Bestellungen"] },
+        ],
+    },
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+        const readLabel = canvas.getByText("Read");
+        await expect(readLabel.scrollWidth).toBeLessThanOrEqual(readLabel.clientWidth);
+        for (const button of canvas.getAllByRole("button")) {
+            await expect(button).toHaveStyle({ whiteSpace: "nowrap" });
+            await expect(button.scrollWidth).toBeLessThanOrEqual(button.clientWidth);
+        }
+    },
+};
+
 export const ChipSelectionModes: Story = {
     args: { FilterSettings: [
         { id: "status", label: "Bestellstatus", type: "chips", selectionMode: "single",

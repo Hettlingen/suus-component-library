@@ -142,7 +142,7 @@ function FilterGroup({ attribute, onChange }: {
                         return attribute.type === "chips" ? (
                             <Chip key={value} className={styles.chip} disabled={disabled}
                                 checked={checked} onCheckedChange={handleToggle}>
-                                {text}
+                                <span className={styles.chipLabel} title={text}>{text}</span>
                             </Chip>
                         ) : (
                             <Checkbox key={value} className={styles.checkbox} name={name + "-" + index}
