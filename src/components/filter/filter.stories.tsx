@@ -32,7 +32,7 @@ const meta = {
     title: "Components/Filter",
     component: Filter,
     parameters: { layout: "padded" },
-    args: { FilterSettings: settings, showBorder: true, onChange: fn() },
+    args: { FilterSettings: settings, showBorder: true, showTitle: true, onChange: fn() },
     render: args => <Example key={JSON.stringify(args.FilterSettings)} {...args} />,
 } satisfies Meta<typeof Filter>;
 
@@ -41,6 +41,17 @@ type Story = StoryObj<typeof meta>;
 
 export const Mixed: Story = {};
 export const WithoutBorder: Story = { args: { showBorder: false } };
+export const WithoutTitle: Story = {
+    args: { showTitle: false },
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+        await expect(canvas.getByText("Geschmack")).toHaveStyle({ clipPath: "inset(50%)" });
+        await expect(canvas.getByRole("group", { name: "Geschmack" })).toBeVisible();
+        await expect(canvas.getByRole("combobox", { name: "Kategorie" })).toBeVisible();
+        await expect(canvas.getByLabelText("Lieferdatum")).toBeVisible();
+        await expect(canvas.getByText("Nur verfügbare Artikel")).toBeVisible();
+    },
+};
 export const Chips: Story = { args: { FilterSettings: settings.slice(0, 1) } };
 
 export const ChipSelectionModes: Story = {

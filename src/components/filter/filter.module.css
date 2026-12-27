@@ -21,6 +21,17 @@
     border: var(--border-default) solid var(--color-border-default);
 }
 
+/* Keep group names and form labels available to assistive technology. */
+.hideTitles .title,
+.hideTitles :global(.inputLabel) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 .title, .filter :global(.inputLabel), .checkbox label > span:last-child {
     font-size: var(--typeface-font-size-default-20);
     font-weight: var(--typeface-font-weight-bold-700);

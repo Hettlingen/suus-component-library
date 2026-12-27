@@ -49,10 +49,18 @@ export type FilterProps = {
     onChange: (settings: FilterSettings, values: FilterValues) => void;
     /** Show the outer border. Defaults to true. */
     showBorder?: boolean;
+    /** Show headings above filter controls. Inline option and switch labels stay visible. Defaults to true. */
+    showTitle?: boolean;
     className?: string;
 };
 
-export function Filter({ FilterSettings: attributes, onChange, showBorder = true, className }: FilterProps) {
+export function Filter({
+    FilterSettings: attributes,
+    onChange,
+    showBorder = true,
+    showTitle = true,
+    className,
+}: FilterProps) {
     const settings = attributes.map(attribute => {
         if (attribute.type === "chips" && attribute.selectionMode === "single" && attribute.value.length > 1) {
             return { ...attribute, value: attribute.value.slice(0, 1) };
@@ -69,7 +77,7 @@ export function Filter({ FilterSettings: attributes, onChange, showBorder = true
     }
 
     return (
-        <div className={[styles.filter, showBorder && styles.bordered, className].filter(Boolean).join(" ")}>
+        <div className={[styles.filter, showBorder && styles.bordered, !showTitle && styles.hideTitles, className].filter(Boolean).join(" ")}>
             {visible.map(attribute => (
                 <FilterGroup key={attribute.id} attribute={attribute} onChange={handleChange} />
             ))}
