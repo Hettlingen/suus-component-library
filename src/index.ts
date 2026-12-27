@@ -84,3 +84,6 @@ export type { ModalProps } from "./components/modal/modal";
 
 export { TabNavigation } from "./components/tab-navigation/tab-navigation";
 export type { NavigationTab, TabNavigationProps } from "./components/tab-navigation/tab-navigation";
+
+export { Filter } from "./components/filter/filter";
+export type { FilterAttribute, FilterProps, FilterSettings, FilterValues } from "./components/filter/filter";

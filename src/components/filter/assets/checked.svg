@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="check">
+<rect width="24" height="24" fill="#8FA02A"/>
+<mask id="mask0_0_111" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+<rect id="Bounding box" width="24" height="24" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_0_111)">
+<path id="check_2" d="M9.48333 15.1116L18.1511 6.45325C18.3727 6.2332 18.6353 6.12318 18.9389 6.12318C19.2424 6.12318 19.5042 6.23349 19.7243 6.45412C19.9443 6.67476 20.0543 6.9379 20.0543 7.24355C20.0543 7.5492 19.9443 7.81331 19.7243 8.03588L10.2692 17.491C10.0469 17.711 9.78434 17.821 9.48163 17.821C9.17889 17.821 8.9175 17.711 8.69745 17.491L4.25905 13.0526C4.039 12.8292 3.93078 12.5647 3.9344 12.2588C3.93803 11.9529 4.05017 11.69 4.2708 11.4699C4.49143 11.2499 4.75457 11.1399 5.06022 11.1399C5.36587 11.1399 5.62997 11.2499 5.85252 11.4699L9.48333 15.1116Z" fill="white"/>
+</g>
+</g>
+</svg>

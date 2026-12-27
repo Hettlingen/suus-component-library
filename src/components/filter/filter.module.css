@@ -1,0 +1,201 @@
+.filter, .group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-8);
+    min-width: 0;
+}
+
+.filter {
+    width: 448px;
+    max-width: 100%;
+    padding: var(--padding-24);
+    gap: var(--padding-16);
+    border-radius: var(--radius-large);
+    background: var(--color-surface-light);
+    color: var(--color-text-dark);
+    font: var(--typography-body-small), sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.bordered {
+    border: var(--border-default) solid var(--color-border-default);
+}
+
+.title, .filter :global(.inputLabel), .checkbox label > span:last-child {
+    font-size: var(--typeface-font-size-default-20);
+    font-weight: var(--typeface-font-weight-bold-700);
+    line-height: var(--typeface-line-height-default-120);
+}
+
+.filter :global(.inputLabel), .checkbox label > span:last-child {
+    color: var(--color-text-muted);
+}
+
+.chips, .options, .bounds, .radio {
+    display: flex;
+    align-items: center;
+    gap: var(--padding-8);
+    flex-wrap: wrap;
+}
+
+.options { column-gap: var(--padding-24); }
+.bounds { justify-content: space-between; }
+
+.filter .chip {
+    min-height: 44px;
+    max-width: 100%;
+    gap: var(--padding-8);
+    padding: var(--padding-8) var(--padding-16);
+    font: inherit;
+    letter-spacing: inherit;
+    white-space: normal;
+    color: inherit;
+    border-color: var(--color-gray-default);
+    border-radius: var(--radius-huge);
+    background: var(--color-surface-light);
+    cursor: pointer;
+}
+
+.filter .chip:hover { border-color: var(--color-brand-midnight); }
+.filter .chip[aria-pressed="true"] {
+    background: var(--color-brand-light);
+    border-color: var(--color-brand-light);
+}
+
+.radio { flex-wrap: nowrap; cursor: pointer; }
+.radio input {
+    appearance: none;
+    cursor: inherit;
+    margin: 0;
+    width: var(--padding-24);
+    height: var(--padding-24);
+    flex: none;
+    border: var(--border-thick) solid var(--color-brand-midnight);
+    border-radius: var(--radius-round);
+}
+
+.radio input:checked {
+    border: none;
+    background: url("./assets/radio.svg") center no-repeat;
+}
+
+/* Compact groups do not reserve space for empty validation messages. */
+.filter :global(.inputBlockVertical):has([aria-invalid="false"]) > span:last-child,
+.checkbox > span:last-child, .toggle input[aria-invalid="false"] ~ span:last-child {
+    display: none;
+}
+
+.filter .dropdown, .filter .date {
+    min-width: 0;
+    height: var(--padding-56);
+    border: var(--border-default) solid var(--color-brand-dark);
+    border-radius: var(--radius-default);
+    font-size: var(--typeface-font-size-default-20);
+    font-weight: var(--typeface-font-weight-medium-500);
+    color: var(--color-text-dark);
+}
+
+.filter .dropdown {
+    appearance: none;
+    height: 55px;
+    padding-inline: var(--padding-16) var(--padding-48);
+    border-width: var(--border-thick);
+    background: url("./assets/arrow.svg") right var(--padding-16) center no-repeat;
+    color: var(--color-text-muted);
+}
+
+.filter .date + button {
+    right: var(--padding-16);
+    background: url("./assets/calendar.svg") center no-repeat;
+}
+
+.date + button svg, .checkbox svg, .toggle input:checked + label > span:last-child > span {
+    visibility: hidden;
+}
+
+.filter .checkbox { --checkbox-color: var(--color-brand-dark); max-width: 100%; }
+.checkbox label { gap: var(--padding-8); max-width: 100%; }
+.checkbox label > span:first-child {
+    flex-basis: var(--padding-32);
+    width: var(--padding-32);
+    height: var(--padding-32);
+    border-width: var(--border-thick);
+    border-radius: var(--radius-small);
+}
+
+.checkbox input:checked + label > span:first-child {
+    background-image: url("./assets/checked.svg");
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.toggle label > span:first-child { font: inherit; white-space: normal; }
+.toggle label > span:last-child { width: 52px; }
+.toggle input:checked + label > span:last-child {
+    border: none;
+    background: url("./assets/switch.svg") center no-repeat;
+}
+
+.track {
+    position: relative;
+    height: 20px;
+    background: linear-gradient(var(--color-border-default), var(--color-border-default)) center / 100% 4px no-repeat;
+}
+
+.track svg {
+    margin-inline: 10px;
+    width: calc(100% - 20px);
+    height: 100%;
+    stroke: var(--color-brand-midnight);
+    stroke-width: 4px;
+}
+
+.track input {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: transparent;
+    pointer-events: none;
+}
+
+/* Keep the movable thumb reachable when both meet at an endpoint. */
+.track[data-at-limit="max"] input:first-of-type,
+.track[data-at-limit="min"] input:last-of-type { z-index: 1; }
+
+.track input::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: url("./assets/thumb.svg");
+    pointer-events: auto;
+    cursor: grab;
+}
+
+.track input::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border: none;
+    background: url("./assets/thumb.svg");
+    pointer-events: auto;
+    cursor: grab;
+}
+
+.filter :is(button, select, input):focus-visible,
+.filter :is(.checkbox, .toggle) input:focus-visible + label {
+    outline: var(--border-thick) solid var(--color-brand-midnight);
+    outline-offset: 2px;
+}
+
+.filter :disabled, .filter :disabled + label { opacity: 0.6; cursor: not-allowed; }
+.filter [role="alert"], .filter span[id$="-error"] { color: var(--color-text-dark); font-weight: var(--typeface-font-weight-bold-700); }
+.filter :is(select, input)[aria-invalid="true"] { border-color: var(--color-states-error); }
+
+.chip[aria-pressed="true"]::before {
+    content: "";
+    flex: 0 0 var(--padding-24);
+    height: var(--padding-24);
+    background: url("./assets/check.svg") center no-repeat;
+}
