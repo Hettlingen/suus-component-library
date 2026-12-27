@@ -42,6 +42,32 @@ type Story = StoryObj<typeof meta>;
 export const Mixed: Story = {};
 export const WithoutBorder: Story = { args: { showBorder: false } };
 export const Chips: Story = { args: { FilterSettings: settings.slice(0, 1) } };
+
+export const ChipSelectionModes: Story = {
+    args: { FilterSettings: [
+        { id: "status", label: "Bestellstatus", type: "chips", selectionMode: "single",
+            options: options("Offen", "Abgeschlossen", "Alle"), value: ["Offen"] },
+        { id: "taste", label: "Geschmack", type: "chips", selectionMode: "multiple",
+            options: options("Zitrone", "Minze"), value: ["Zitrone"] },
+    ] },
+    play: async ({ canvasElement, args }) => {
+        const canvas = within(canvasElement);
+        const closed = canvas.getByRole("button", { name: "Abgeschlossen" });
+        await userEvent.click(closed);
+        await expect(canvas.getByRole("button", { name: "Offen" })).toHaveAttribute("aria-pressed", "false");
+        await userEvent.keyboard(" ");
+        await expect(closed).toHaveAttribute("aria-pressed", "true");
+        await expect(args.onChange).toHaveBeenCalledTimes(1);
+
+        await userEvent.click(canvas.getByRole("button", { name: "Minze" }));
+        await expect(args.onChange).toHaveBeenLastCalledWith(expect.any(Array),
+            { status: ["Abgeschlossen"], taste: ["Zitrone", "Minze"] });
+        await userEvent.click(canvas.getByRole("button", { name: "Zitrone" }));
+        await expect(args.onChange).toHaveBeenLastCalledWith(expect.any(Array),
+            { status: ["Abgeschlossen"], taste: ["Minze"] });
+    },
+};
+
 export const Validation: Story = {
     args: { FilterSettings: [
         { ...settings[0], disabled: true },

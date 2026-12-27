@@ -25,7 +25,14 @@ export type FilterAttribute = {
     disabled?: boolean;
     error?: string;
 } & (
-    | { type: "chips" | "checkbox"; options: readonly DropDownItem[]; value: readonly string[] }
+    | {
+        type: "chips";
+        options: readonly DropDownItem[];
+        /** Defaults to multiple. In single mode the first value wins and cannot be deselected. */
+        selectionMode?: "single" | "multiple";
+        value: readonly string[];
+    }
+    | { type: "checkbox"; options: readonly DropDownItem[]; value: readonly string[] }
     | { type: "radio"; options: readonly DropDownItem[]; value: string }
     | { type: "dropdown"; options: readonly DropDownItem[]; value: string }
     | RangeAttribute
@@ -45,7 +52,13 @@ export type FilterProps = {
     className?: string;
 };
 
-export function Filter({ FilterSettings: settings, onChange, showBorder = true, className }: FilterProps) {
+export function Filter({ FilterSettings: attributes, onChange, showBorder = true, className }: FilterProps) {
+    const settings = attributes.map(attribute => {
+        if (attribute.type === "chips" && attribute.selectionMode === "single" && attribute.value.length > 1) {
+            return { ...attribute, value: attribute.value.slice(0, 1) };
+        }
+        return attribute;
+    });
     const visible = settings.filter(attribute => !attribute.hidden);
     if (!visible.length) return null;
 
@@ -108,10 +121,16 @@ function FilterGroup({ attribute, onChange }: {
                         }
                         const selected = attribute.value;
                         const checked = selected.includes(value);
-                        const handleToggle = () => onChange({
-                            ...attribute,
-                            value: checked ? selected.filter(item => item !== value) : [...selected, value],
-                        });
+                        const handleToggle = () => {
+                            if (attribute.type === "chips" && attribute.selectionMode === "single") {
+                                if (!checked) onChange({ ...attribute, value: [value] });
+                                return;
+                            }
+                            onChange({
+                                ...attribute,
+                                value: checked ? selected.filter(item => item !== value) : [...selected, value],
+                            });
+                        };
                         return attribute.type === "chips" ? (
                             <Chip key={value} className={styles.chip} disabled={disabled}
                                 checked={checked} onCheckedChange={handleToggle}>
