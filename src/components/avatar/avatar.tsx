@@ -1,6 +1,6 @@
 import styles from "./avatar.module.css";
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 
 export interface AvatarProps {
     // Pflicht: Bild-URL des Avatars — oder alternativ children (SVG-Icon-Komponente)
@@ -21,34 +21,32 @@ export interface AvatarProps {
     children?: React.ReactNode;
 }
 
+function AvatarImage({src, fallbackSrc, alt}: Pick<AvatarProps, "src" | "fallbackSrc" | "alt">) {
+    const [source, setSource] = useState(src);
+    if (!source) return <span aria-hidden="true" />;
+
+    return (
+        <img
+            src={source}
+            alt={alt}
+            onError={() => setSource(source === fallbackSrc ? undefined : fallbackSrc)}
+        />
+    );
+}
+
 export function Avatar({
-                                 src,
-                                 alt = 'Avatar',
-                                 size = 40,
-                                 shape = 'circle',
-                                 className,
-                                 onClick,
-                                 fallbackSrc,
-                                 children,
-                             } : AvatarProps ) {
-
-    const [imgSrc, setImgSrc] = useState<string>(src ?? '');
-
-    useEffect(() => {
-        setImgSrc(src ?? '');
-    }, [src]);
-
-    const handleError = () => {
-        if (fallbackSrc) {
-            setImgSrc(fallbackSrc);
-        } else {
-            setImgSrc('');
-        }
-    };
-
-    const wrapperStyle: React.CSSProperties = {
-        ['--avatar-size' as any]: `${size}px`,
-        ['--avatar-radius' as any]: shape === 'circle' ? '50%' : '0'
+    src,
+    alt = 'Avatar',
+    size = 40,
+    shape = 'circle',
+    className,
+    onClick,
+    fallbackSrc,
+    children,
+}: AvatarProps) {
+    const wrapperStyle: React.CSSProperties & Record<'--avatar-size' | '--avatar-radius', string> = {
+        '--avatar-size': `${size}px`,
+        '--avatar-radius': shape === 'circle' ? '50%' : '0',
     };
 
     return (
@@ -59,11 +57,7 @@ export function Avatar({
             aria-label={alt}
             role="img"
         >
-            {children ?? (imgSrc ? (
-                <img src={imgSrc} alt={alt} onError={handleError} />
-            ) : (
-                <span aria-hidden="true" />
-            ))}
+            {children ?? <AvatarImage key={src} src={src} alt={alt} fallbackSrc={fallbackSrc} />}
         </div>
     );
 }

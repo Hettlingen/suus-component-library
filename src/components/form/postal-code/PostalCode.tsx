@@ -118,7 +118,7 @@ export default function PostalCode({
 
       // Original validation for numeric-only input
       const isNumericInput = /^\d+$/.test(value.trim());
-      const showValidation = value.trim().length >= 4 && isNumericInput && !loading;
+      const showValidation = hasSearched && value.trim().length >= 4 && isNumericInput && !loading;
       const isValidPostalCode =
           showValidation &&
           suggestions.some((suggestion) => suggestion.postalCode === value.trim());
@@ -130,22 +130,10 @@ export default function PostalCode({
               : undefined
       );
 
-      // Show empty state message only for numeric inputs (postal codes), not for locality names
-      const shouldShowEmptyState =
-          hasSearched &&
-          value.trim().length >= 4 &&
-          suggestions.length === 0 &&
-          !loading &&
-          isNumericInput;
-
       useEffect(() => {
           const query = value.trim();
 
-          if (query.length < 2) {
-              setSuggestions([]);
-              setHasSearched(false);
-              return;
-          }
+          if (query.length < 2) return;
 
           // Skip search if we just selected a suggestion
           if (isSelectionRef.current) {
@@ -194,6 +182,7 @@ export default function PostalCode({
                       ).values()
                   );
 
+                  if (abortController.signal.aborted) return;
                   setSuggestions(uniqueSuggestions.slice(0, 10));
                   setHasSearched(true);
               } catch (error) {
@@ -230,6 +219,10 @@ export default function PostalCode({
     function handleChange(event: ChangeEvent<HTMLInputElement>) {
         const nextValue = event.target.value;
 
+        isSelectionRef.current = false;
+        setSuggestions([]);
+        setHasSearched(false);
+        setLoading(false);
         setValue(nextValue);
         onValueChange?.(nextValue);
         onChange?.(event);
@@ -237,6 +230,7 @@ export default function PostalCode({
 
      function handleSuggestionClick(suggestion: PostalCodeSuggestion) {
          isSelectionRef.current = true;
+         setLoading(false);
          setValue(suggestion.label);
          setSuggestions([]);
          setHasSearched(false);

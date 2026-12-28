@@ -1,4 +1,4 @@
-import {useEffect, useState} from "react";
+import {useState} from "react";
 import type {Meta, StoryObj} from "@storybook/react-vite";
 import {Counter} from "./counter";
 
@@ -18,10 +18,6 @@ function CounterStory({
     disabled = false,
 }: CounterStoryProps) {
     const [currentValue, setCurrentValue] = useState(value);
-
-    useEffect(() => {
-        setCurrentValue(value);
-    }, [value]);
 
     return (
         <div style={{display: "flex", flexDirection: "column", gap: "12px"}}>
@@ -43,6 +39,7 @@ function CounterStory({
 const meta = {
     title: "Components/Counter",
     component: CounterStory,
+    render: (args) => <CounterStory key={args.value} {...args} />,
     parameters: {
         layout: "centered",
     },

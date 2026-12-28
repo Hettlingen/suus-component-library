@@ -1,6 +1,6 @@
 import {
     useId,
-    useMemo,
+    useRef,
     useState,
     useEffect,
     type ChangeEvent,
@@ -63,31 +63,21 @@ export default function Upload({
     const inputId = id ?? `${name}-${generatedId}`;
 
     const [isDragging, setIsDragging] = useState(false);
-    const [selectedFile, setSelectedFile] = useState<File | null>(file ?? null);
+    const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
     const isControlled = file !== undefined;
     const currentFile = isControlled ? file : selectedFile;
 
-    const previewUrl = useMemo(() => {
-        if (!currentFile) return null;
-        if (!currentFile.type.startsWith("image/")) return null;
+    const previewRef = useRef<HTMLImageElement>(null);
 
-        return URL.createObjectURL(currentFile);
+    useEffect(() => {
+        const image = previewRef.current;
+        if (!image || !currentFile) return;
+
+        const url = URL.createObjectURL(currentFile);
+        image.src = url;
+        return () => URL.revokeObjectURL(url);
     }, [currentFile]);
-
-    useEffect(() => {
-        if (!isControlled) return;
-
-        setSelectedFile(file ?? null);
-    }, [file, isControlled]);
-
-    useEffect(() => {
-        return () => {
-            if (previewUrl) {
-                URL.revokeObjectURL(previewUrl);
-            }
-        };
-    }, [previewUrl]);
 
     function validateFile(nextFile: File | null): File | null {
         if (!nextFile) return null;
@@ -221,10 +211,10 @@ export default function Upload({
             </span>
                     ) : (
                         <span className={styles.selected}>
-              {previewUrl && (
+              {currentFile.type.startsWith("image/") && (
                   <img
                       className={styles.preview}
-                      src={previewUrl}
+                      ref={previewRef}
                       alt={`Vorschau von ${currentFile.name}`}
                   />
               )}

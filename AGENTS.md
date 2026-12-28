@@ -17,6 +17,7 @@ For implementation and review, apply the relevant rules from each group. For pla
 
 | When the task involves | Read |
 | --- | --- |
+| Using or extending shared controls, icons and badges | [suus-frontend-component-library](../suus-ai-workflow/workflow/03-implementation/frontend/suus-frontend-component-library/SKILL.md) |
 | Ideas and product discovery | [suus-ideation](../suus-ai-workflow/workflow/01-ideation/suus-ideation/SKILL.md) |
 | PRDs, user stories and acceptance criteria | [suus-requirements](../suus-ai-workflow/workflow/01-ideation/suus-requirements/SKILL.md) |
 | User research and usability studies | [suus-frontend-ux-research](../suus-ai-workflow/workflow/02-design/frontend/suus-frontend-ux-research/SKILL.md) |

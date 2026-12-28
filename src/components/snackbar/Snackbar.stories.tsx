@@ -1,3 +1,4 @@
+import { fn } from "storybook/test";
 import {useState} from "react";
 import type {Meta, StoryObj} from "@storybook/react-vite";
 import Snackbar from "./snackbar";
@@ -40,6 +41,7 @@ const meta = {
         },
     },
     args: {
+        onClose: fn(),
         message: "Deine Änderungen wurden gespeichert.",
         isOpen: true,
         duration: 5000,

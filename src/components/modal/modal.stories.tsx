@@ -1,3 +1,4 @@
+import { fn } from "storybook/test";
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Modal } from "./modal";
@@ -11,7 +12,7 @@ function ModalExample(args: ModalProps) {
             <button type="button" onClick={() => setOpen(true)}>
                 Modal öffnen
             </button>
-            <Modal {...args} open={open} onClose={() => setOpen(false)} />
+            <Modal {...args} open={open} onClose={() => { setOpen(false); args.onClose(); }} />
         </>
     );
 }
@@ -26,6 +27,7 @@ const meta = {
         onClose: { action: "closed" },
     },
     args: {
+        onClose: fn(),
         open: true,
         title: "Modal",
         appearance: "default",

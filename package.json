@@ -19,6 +19,8 @@
     "./styles.css": "./dist/suus-component-library.css"
   },
   "scripts": {
+    "lint": "eslint src .storybook vite.config.ts --max-warnings 0",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
     "build-component-library": "tsc -b && vite build",
     "publish-component-library": "npm version patch && npm publish",
     "build-component-library-for-local-testing": "npm pack",
