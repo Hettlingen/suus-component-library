@@ -1,3 +1,4 @@
+import styles from "../icons/icon-stories.module.css";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as icons from "./index";
 
@@ -18,7 +19,7 @@ export const Catalog: StoryObj<typeof meta> = {
         }}>
             {Object.entries(icons).map(([name, Icon]) => (
                 <li key={name} style={{ display: "grid", justifyItems: "center", gap: "0.5rem" }}>
-                    <Icon width={32} height={32} />
+                    <Icon className={styles.icon} />
                     <code>{name}</code>
                 </li>
             ))}

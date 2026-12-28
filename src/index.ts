@@ -36,6 +36,7 @@ export type { IconButtonProps } from "./components/form/icon-button/IconButton";
 export { default as PopupMenu } from "./components/popup-menu/popup-menu";
 export type { MenuItemData } from "./components/popup-menu/popup-menu";
 
+export { IconBadge, type IconBadgeProps } from "./components/icon-badge";
 export { default as Icon } from "./components/icon/icon";
 export type { IconProps } from "./components/icon/icon";
 export * from "./components/icons";

@@ -10,6 +10,7 @@ export { FairTradeIcon } from "./FairTradeIcon";
 export { FilterIcon } from "./FilterIcon";
 export { HomeIcon } from "./HomeIcon";
 export { InstagramIcon } from "./InstagramIcon";
+export { LogoutIcon } from "./LogoutIcon";
 export { MenuIcon } from "./MenuIcon";
 export { MoreVertIcon } from "./MoreVertIcon";
 export { NotificationIcon } from "./NotificationIcon";

@@ -1,0 +1,4 @@
+.icon {
+    width: var(--icon-size-default);
+    height: var(--icon-size-default);
+}

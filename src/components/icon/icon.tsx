@@ -1,33 +1,27 @@
-import styles from './icon.module.css'
+import type { CSSProperties, ReactNode } from "react";
+import { IconBadge } from "../icon-badge";
+import styles from "./icon.module.css";
 
 export type IconProps = {
-    icon: React.ReactNode;           // z.B. ein Lucide- oder Material-Icon
-    badgeCount?: number;             // Wenn 0 oder undefined, kein Badge
-    size?: number;                   // Icon-Größe (optional)
-    badgeColor?: string;            // Farbe des Badges (optional)
-    className?: string;             // Zusätzliche Klassen für Wrapper
+    icon: ReactNode;
+    badgeCount?: number;
+    size?: number;
+    badgeColor?: string;
+    className?: string;
 };
 
-export default function Icon({
-                  icon,
-                  badgeCount,
-                  size = 32,
-                  badgeColor = "green",
-              } : IconProps ) {
-    const isLargeIcon = size >= 48;
-    const badgeLabel = badgeCount !== undefined && badgeCount > 99 ? "99+" : badgeCount;
+/** @deprecated Use a named icon directly or wrap it in IconBadge. */
+export default function Icon({ icon, badgeCount = 0, size = 32, badgeColor, className }: IconProps) {
+    const style = {
+        width: size,
+        height: size,
+        fontSize: size,
+        "--icon-badge-background": badgeColor,
+    } as CSSProperties;
 
     return (
-        <div className={`relative inline-block ${styles.icon}`} style={{ width: size, height: size }}>
-            {icon}
-            {badgeCount !== undefined && badgeCount > 0 && (
-                <span
-                    className={`${styles.badge} ${isLargeIcon ? styles.badgeLarge : ""}`}
-                    style={{ backgroundColor: badgeColor }}
-                >
-                    {badgeLabel}
-                </span>
-            )}
-        </div>
-    )
+        <span className={[styles.icon, className].filter(Boolean).join(" ")} style={style}>
+            <IconBadge count={badgeCount} className={styles.content}>{icon}</IconBadge>
+        </span>
+    );
 }

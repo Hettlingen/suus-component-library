@@ -1,22 +1,7 @@
 import type {Meta, StoryObj} from "@storybook/react-vite";
 import Icon from "./icon";
 
-const bellIcon = (
-    <svg
-        viewBox="0 0 24 24"
-        width="100%"
-        height="100%"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-    >
-        <path d="M15 17h5l-1.4-1.4a2 2 0 0 1-.6-1.4V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5"/>
-        <path d="M9 17a3 3 0 0 0 6 0"/>
-    </svg>
-);
+import { NotificationIcon } from "../icons";
 
 const meta = {
     title: "Components/Icon",
@@ -40,7 +25,7 @@ const meta = {
         },
     },
     args: {
-        icon: bellIcon,
+        icon: <NotificationIcon />,
         size: 32,
     },
 } satisfies Meta<typeof Icon>;

@@ -3,6 +3,9 @@
 /* Hier können zusätzliche globale Styles für die Component Library hinzugefügt werden */
 
 :root {
+    --icon-size-small: var(--padding-24);
+    --icon-size-default: var(--padding-32);
+    --icon-size-large: var(--padding-40);
     font-family: var(--typeface-font-family-body), sans-serif;
 }
 
