@@ -7,9 +7,9 @@ import {
     type DragEvent,
     type InputHTMLAttributes,
 } from "react";
-import styles from "./Upload.module.css";
+import styles from "./UploadAvatar.module.css";
 
-export type UploadProps = {
+export type UploadAvatarProps = {
     label: string;
     name: string;
     file?: File | null;
@@ -20,11 +20,11 @@ export type UploadProps = {
 } & Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "value">;
 
 /**
- * A reusable Upload component that can be used across the application.
+ * A reusable UploadAvatar component that can be used across the application.
  *
  * Usage with react-hook-form:
  *
- * <Upload
+ * <UploadAvatar
  *   label="Avatar hochladen"
  *   error={errors.avatar?.message}
  *   {...register("avatar")}
@@ -34,7 +34,7 @@ export type UploadProps = {
  *
  * const [avatarFile, setAvatarFile] = useState<File | null>(null);
  *
- * <Upload
+ * <UploadAvatar
  *   name="avatar"
  *   label="Avatar hochladen"
  *   file={avatarFile}
@@ -44,7 +44,7 @@ export type UploadProps = {
  *   maxSizeBytes={5 * 1024 * 1024}
  * />
  */
-export default function Upload({
+export default function UploadAvatar({
                                    label,
                                    name,
                                    id,
@@ -58,7 +58,7 @@ export default function Upload({
                                    onChange,
                                    onFileChange,
                                    ...rest
-                               }: UploadProps) {
+                               }: UploadAvatarProps) {
     const generatedId = useId();
     const inputId = id ?? `${name}-${generatedId}`;
 

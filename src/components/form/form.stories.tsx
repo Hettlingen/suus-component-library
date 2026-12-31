@@ -10,7 +10,7 @@ import Password from "./password/Password";
 import RadioButton from "./radiobutton/RadioButton";
 import Switch from "./switch/Switch";
 import TextField from "./textfield/TextField";
-import Upload from "./upload/Upload";
+import UploadAvatar from "./upload-avatar/UploadAvatar";
 
 const sectionStyle: React.CSSProperties = {
     display: "flex",
@@ -169,12 +169,12 @@ function FormOverview() {
                 <Link href="https://suus.ch" newTab>Externer Link (neuer Tab)</Link>
             </div>
 
-            {/* Upload */}
+            {/* UploadAvatar */}
             <div style={sectionStyle}>
-                <div style={sectionLabelStyle}>Upload</div>
-                <Upload label="Avatar hochladen" name="avatarDefault" />
-                <Upload label="Fehler-Zustand" name="avatarError" error="Bitte lade ein Bild hoch." />
-                <Upload label="Deaktiviert" name="avatarDisabled" disabled />
+                <div style={sectionLabelStyle}>UploadAvatar</div>
+                <UploadAvatar label="Avatar hochladen" name="avatarDefault" />
+                <UploadAvatar label="Fehler-Zustand" name="avatarError" error="Bitte lade ein Bild hoch." />
+                <UploadAvatar label="Deaktiviert" name="avatarDisabled" disabled />
             </div>
 
         </div>

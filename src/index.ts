@@ -37,7 +37,6 @@ export { default as PopupMenu } from "./components/popup-menu/popup-menu";
 export type { MenuItemData } from "./components/popup-menu/popup-menu";
 
 export { IconBadge, type IconBadgeProps } from "./components/icon-badge";
-export { default as Icon } from "./components/icon/icon";
 export type { IconProps } from "./components/icon/icon";
 export * from "./components/icons";
 
@@ -59,8 +58,11 @@ export type { SnackbarProps } from "./components/snackbar/snackbar";
 export { default as TextField} from "./components/form/textfield/TextField";
 export type { TextFieldProps } from "./components/form/textfield/TextField";
 
-export { default as Upload} from "./components/form/upload/Upload";
-export type { UploadProps } from "./components/form/upload/Upload";
+export { default as UploadAvatar } from "./components/form/upload-avatar/UploadAvatar";
+export type { UploadAvatarProps } from "./components/form/upload-avatar/UploadAvatar";
+
+export { default as UploadFiles } from "./components/form/upload-files/UploadFiles";
+export type { UploadFilesProps } from "./components/form/upload-files/UploadFiles";
 
 export { Counter } from "./components/counter/counter";
 export type { CounterProps } from "./components/counter/counter";

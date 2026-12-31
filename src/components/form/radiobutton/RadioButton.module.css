@@ -110,7 +110,11 @@
 }
 
 .optionDescription {
-    display: none;
+    display: block;
+    margin-block-start: var(--space-fluid-tiny, 4px);
+    font-size: var(--text-fluid-small, 14px);
+    font-weight: 400;
+    line-height: 1.25;
 }
 
 /* -------------------------------------------- */

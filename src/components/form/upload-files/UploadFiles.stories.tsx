@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import Upload from "./Upload";
+import UploadFiles from "./UploadFiles";
 
 const createMockImageFile = () => {
     const svg = `
@@ -23,8 +23,8 @@ const createMockPdfFile = () => {
 };
 
 const meta = {
-    title: "Form/Upload",
-    component: Upload,
+    title: "Form/UploadFiles",
+    component: UploadFiles,
     parameters: {
         layout: "centered",
     },
@@ -83,7 +83,7 @@ const meta = {
             </div>
         ),
     ],
-} satisfies Meta<typeof Upload>;
+} satisfies Meta<typeof UploadFiles>;
 
 export default meta;
 
@@ -232,7 +232,7 @@ export const Controlled: Story = {
                     gap: "12px",
                 }}
             >
-                <Upload
+                <UploadFiles
                     label="Avatar hochladen"
                     name="controlledAvatar"
                     file={file}
@@ -266,7 +266,7 @@ export const ControlledGlassy: Story = {
                     gap: "12px",
                 }}
             >
-                <Upload
+                <UploadFiles
                     label="Avatar hochladen"
                     name="controlledAvatarGlassy"
                     file={file}
