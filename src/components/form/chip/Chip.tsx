@@ -5,7 +5,7 @@ import styles from "./Chip.module.css";
 export type ChipProps = {
     children: ReactNode;
     variant?: "glassy" | "default";
-    /** If true the chip can be toggled (clickable). If false it renders as a non-interactive span. */
+    /** If true the chip toggles. If false and no onClick is provided, it renders as a presentation-only span. */
     clickable?: boolean;
     /** Controlled checked state. If provided the component is controlled. */
     checked?: boolean;
@@ -44,6 +44,7 @@ export default function Chip({
     onCheckedChange,
     trailingAction,
     className,
+    onClick,
     ...rest
 }: ChipProps) {
     const [internalChecked, setInternalChecked] = useState<boolean>(defaultChecked);
@@ -51,9 +52,9 @@ export default function Chip({
     const isControlled = typeof checked === "boolean";
     const currentChecked = isControlled ? (checked as boolean) : internalChecked;
 
-    function handleClick(event: React.MouseEvent<HTMLButtonElement>) {
-        if (!clickable) return;
+    const isInteractive = (clickable || typeof onClick === "function") && !trailingAction;
 
+    function handleClick(event: React.MouseEvent<HTMLButtonElement>) {
         const next = !currentChecked;
 
         if (!isControlled) {
@@ -61,16 +62,16 @@ export default function Chip({
         }
 
         onCheckedChange?.(next);
-        // If user passed an onClick via rest, call it
-        rest.onClick?.(event);
+        onClick?.(event);
     }
 
     const variantClass = variant === "glassy" ? styles.chipGlassy : styles.chipDefault;
     const checkedClass = currentChecked ? styles.chipChecked : "";
-    const disabledClass = !clickable && !trailingAction ? styles.chipDisabled : "";
+    const interactiveClass = isInteractive ? styles.chipInteractive : "";
+    const disabledClass = !isInteractive ? styles.chipDisabled : "";
     const trailingActionClass = trailingAction ? styles.chipWithTrailingAction : "";
 
-    if (!clickable || trailingAction) {
+    if (!isInteractive) {
         return (
             <span
                 className={[styles.chip, variantClass, checkedClass, disabledClass, trailingActionClass, className ?? ""]
@@ -87,7 +88,7 @@ export default function Chip({
         <button
             type="button"
             aria-pressed={currentChecked}
-            className={[styles.chip, variantClass, checkedClass, className ?? ""]
+            className={[styles.chip, variantClass, checkedClass, interactiveClass, className ?? ""]
                 .filter(Boolean)
                 .join(" ")}
             onClick={handleClick}

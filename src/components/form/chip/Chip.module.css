@@ -24,7 +24,7 @@
     border-color: var(--chip-border-color-default, #d1d5db);
 }
 
-.chipDefault:hover {
+.chipInteractive.chipDefault:hover {
     background: var(--chip-background-hover, #ffffff);
     color: var(--chip-text-color-default, #272727);
     border-color: var(--chip-border-color-hover, #d1d5db);
@@ -39,7 +39,7 @@
     border-color: var(--chip-border-color-hover, #d1d5db);
 }
 
-.chipGlassy:hover {
+.chipInteractive.chipGlassy:hover {
     background: var(--chip-glassy-background-hover, #ffffff);
     color: var(--chip-glassy-text-color-default, #272727);
     border-color: var(--chip-border-color-hover, #d1d5db);

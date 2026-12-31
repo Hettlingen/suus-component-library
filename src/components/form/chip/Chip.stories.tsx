@@ -203,6 +203,14 @@ export const NonClickable: Story = {
     },
 };
 
+export const ClickHandler: Story = {
+    args: {
+        children: "Mit Klickaktion",
+        clickable: false,
+        onClick: () => console.log("Chip clicked"),
+    },
+};
+
 
 export const WithTrailingAction: Story = {
     render: () => (
